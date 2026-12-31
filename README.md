@@ -72,6 +72,10 @@ All contributions are welcome! Please create [an issue](https://github.com/xwp/s
 
 ### Changelog
 
+#### Unreleased
+
+- Send web vitals events only to the configured `ga4_id` (`send_to`). Sites whose vitals reached other properties through gtag's default routing will now see them only in `ga4_id`.
+
 #### 1.3.6 - Jan 14th, 2025
 
 - Made events non_interaction, such that they don't interfere with user events.

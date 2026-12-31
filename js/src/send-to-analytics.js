@@ -83,6 +83,8 @@ export function sendToAnalytics( { name, value, delta, id, attribution, rating }
 		}
 
 		if ( typeof window.gtag === 'function' ) {
+			// Without `send_to`, gtag routes the event to every destination configured on the page.
+			eventParams.send_to = analyticsData.ga4_id;
 			window.gtag( 'event', name, eventParams );
 		} else {
 			// eslint-disable-next-line no-console
