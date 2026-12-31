@@ -49,6 +49,16 @@ describe( 'sendToAnalytics', () => {
 		expect( window.dataLayer ).toHaveLength( 0 );
 	} );
 
+	test.each( [ 'GTM-TEST123', 'UA-12345-1' ] )( 'keeps the default routing for a non-GA4 ID (%s)', ( id ) => {
+		window.webVitalsAnalyticsData = [ { ga4_id: id } ];
+		window.gtag = jest.fn();
+
+		sendToAnalytics( metric );
+
+		expect( window.gtag ).toHaveBeenCalledTimes( 1 );
+		expect( window.gtag ).toHaveBeenCalledWith( 'event', 'LCP', expect.not.objectContaining( { send_to: id } ) );
+	} );
+
 	test.each( [
 		[ 'existing gtag', true ],
 		[ 'only a dataLayer', false ],
